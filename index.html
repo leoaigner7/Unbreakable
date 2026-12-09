@@ -11,6 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}}catch(e){}</script>
+<meta name="unb-build" content="1796834683">
+<script>(function(){var B="1796834683",busy=0;function chk(){if(busy||location.protocol!=="https:")return;busy=1;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="unb-build" content="(\d+)"/);if(m&&m[1]!==B){try{var k="unb-reload-"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){}).then(function(){busy=0})}setTimeout(chk,1500);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #050505; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
