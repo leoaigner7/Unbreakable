@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Läufe holen
         env:
-          GARMIN_KEY: ${{ secrets.GARMIN_KEY }}
+          GARMIN_KEY: ${{ secrets.GARMIN_KEY || secrets.GARMIN }}
         run: python3 .github/garmin_sync.py
       - name: Speichern
         run: |
