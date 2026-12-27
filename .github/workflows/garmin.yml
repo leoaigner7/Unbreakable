@@ -1,0 +1,29 @@
+name: Garmin-Läufe holen
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: garmin
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Läufe holen
+        env:
+          GARMIN_KEY: ${{ secrets.GARMIN_KEY }}
+        run: python3 .github/garmin_sync.py
+      - name: Speichern
+        run: |
+          if [ -n "$(git status --porcelain garmin.json)" ]; then
+            git config user.name "garmin-bot"
+            git config user.email "garmin-bot@users.noreply.github.com"
+            git add garmin.json
+            git commit -m "Garmin: neue Läufe"
+            git push
+          fi
